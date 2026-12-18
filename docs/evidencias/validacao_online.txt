@@ -1,0 +1,2 @@
+{"eventos": 4407, "placar": {"Argentina": 3, "France": 3}, "disputa_penaltis": {"Argentina": 4, "France": 2}}
+LLM não executado: configure OPENAI_API_KEY em .env.

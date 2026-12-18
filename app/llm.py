@@ -56,6 +56,9 @@ def demonstration(content, style, narrative):
     for label, title in [("Gol", "Gols"), ("Assistência", "Assistências"), ("Cartão", "Cartões")]:
         rows = [e for e in content["eventos"] if e["evento"] == label and e["periodo"] != 5]
         text += " " + title + ": " + ("; ".join(f'{e["jogador"] or e["equipe"]} ({e["minuto"]} min)' for e in rows) if rows else "sem registros") + "."
+    shootout_cards = [e for e in content["eventos"] if e["evento"] == "Cartão" and e["periodo"] == 5]
+    if shootout_cards:
+        text += " Cartões durante a disputa de pênaltis: " + "; ".join(e["jogador"] for e in shootout_cards) + "."
     if style == "tecnico":
         for team, stats in content["estatisticas_equipes"].items():
             text += f' {team}: {stats["passes"]} passes e {stats["finalizacoes"]} finalizações.'

@@ -1,5 +1,4 @@
 """ReAct: modelo decide, chama ferramentas de leitura e observa o retorno."""
-from typing import Literal
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_core.messages import ToolMessage
@@ -14,11 +13,14 @@ def make_tools(events):
         return list(a.roster(events).values())
 
     @tool
-    def consultar_eventos(categoria: a.EventKind = "todos", periodo: int | None = None) -> list[dict]:
-        """Consulta categoria de eventos, opcionalmente período 1 a 5. 1=primeiro tempo, 5=disputa de pênaltis."""
+    def consultar_eventos(categoria: a.EventKind = "todos", periodo: int | None = None, limite: int = 80, offset: int = 0) -> dict:
+        """Consulta eventos por categoria e período 1 a 5, com paginação. 1=primeiro tempo, 5=disputa de pênaltis."""
         if periodo is not None and not 1 <= periodo <= 5:
             raise ValueError("Período deve ser 1 a 5.")
-        return a.query_events(events, categoria, periodo)
+        if not 1 <= limite <= 200 or offset < 0:
+            raise ValueError("Limite deve ser 1 a 200 e offset não negativo.")
+        rows = a.query_events(events, categoria, periodo)
+        return {"total": len(rows), "offset": offset, "eventos": rows[offset:offset + limite]}
 
     @tool
     def comparar_jogadores(jogador_1: int, jogador_2: int) -> list[dict]:

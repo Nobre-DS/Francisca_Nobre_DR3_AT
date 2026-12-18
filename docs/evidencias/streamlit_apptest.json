@@ -1,0 +1,60 @@
+{
+  "erros_iniciais": [],
+  "metricas": [
+    {
+      "label": "Eventos brutos",
+      "valor": "4407"
+    },
+    {
+      "label": "Gols no jogo",
+      "valor": "6"
+    },
+    {
+      "label": "Assistências",
+      "valor": "2"
+    },
+    {
+      "label": "Cartões",
+      "valor": "8"
+    }
+  ],
+  "abas": [
+    "Resumo e narrativa",
+    "Eventos",
+    "Perfil",
+    "Comparação",
+    "Agente ReAct"
+  ],
+  "filtro_gols": [
+    "6 registros encontrados"
+  ],
+  "perfil_messi": [
+    {
+      "label": "Passes",
+      "valor": "60"
+    },
+    {
+      "label": "Finalizações",
+      "valor": "5"
+    },
+    {
+      "label": "Desarmes",
+      "valor": "2"
+    },
+    {
+      "label": "Minutos nominais",
+      "valor": "120"
+    }
+  ],
+  "comparacao": {
+    "jogadores": [
+      5503,
+      3009
+    ],
+    "erros": []
+  },
+  "origem_resumo": [
+    "Demonstração determinística (não gerada por LLM)"
+  ],
+  "erros_finais": []
+}

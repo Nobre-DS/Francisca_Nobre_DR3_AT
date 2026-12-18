@@ -1,0 +1,926 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Futebol Data-Driven",
+    "description": "Análise de eventos Sports Data: StatsBomb Open Data; perfis calculados, textos LLM e agente ReAct.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Home",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/match_summary": {
+      "get": {
+        "summary": "Sumariza os eventos da partida",
+        "operationId": "match_summary_match_summary_get",
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                3869685
+              ],
+              "title": "Match Id"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "snapshot",
+                "online"
+              ],
+              "type": "string",
+              "default": "snapshot",
+              "title": "Source"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "auto",
+                "llm",
+                "demo"
+              ],
+              "type": "string",
+              "default": "auto",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/player_profile": {
+      "get": {
+        "summary": "Calcula estatísticas do jogador",
+        "operationId": "player_profile_player_profile_get",
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                3869685
+              ],
+              "title": "Match Id"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "snapshot",
+                "online"
+              ],
+              "type": "string",
+              "default": "snapshot",
+              "title": "Source"
+            }
+          },
+          {
+            "name": "player_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                5503
+              ],
+              "title": "Player Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/match_narrative": {
+      "get": {
+        "summary": "Gera narrativa personalizada",
+        "operationId": "match_narrative_match_narrative_get",
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                3869685
+              ],
+              "title": "Match Id"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "snapshot",
+                "online"
+              ],
+              "type": "string",
+              "default": "snapshot",
+              "title": "Source"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "auto",
+                "llm",
+                "demo"
+              ],
+              "type": "string",
+              "default": "auto",
+              "title": "Mode"
+            }
+          },
+          {
+            "name": "style",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "formal",
+                "humoristico",
+                "tecnico"
+              ],
+              "type": "string",
+              "default": "formal",
+              "title": "Style"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "summary": "Events",
+        "operationId": "events_events_get",
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                3869685
+              ],
+              "title": "Match Id"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "snapshot",
+                "online"
+              ],
+              "type": "string",
+              "default": "snapshot",
+              "title": "Source"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "todos",
+                "gols",
+                "assistencias",
+                "cartoes",
+                "finalizacoes",
+                "substituicoes",
+                "passes",
+                "desarmes",
+                "defesas",
+                "penaltis"
+              ],
+              "type": "string",
+              "default": "todos",
+              "title": "Category"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 5,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Period"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EventOutput"
+                  },
+                  "title": "Response Events Events Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compare": {
+      "get": {
+        "summary": "Compare",
+        "operationId": "compare_compare_get",
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                3869685
+              ],
+              "title": "Match Id"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "snapshot",
+                "online"
+              ],
+              "type": "string",
+              "default": "snapshot",
+              "title": "Source"
+            }
+          },
+          {
+            "name": "player_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                5503
+              ],
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "other_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                3009
+              ],
+              "title": "Other Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlayerOutput"
+                  },
+                  "title": "Response Compare Compare Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/leaderboard": {
+      "get": {
+        "summary": "Leaderboard",
+        "operationId": "leaderboard_leaderboard_get",
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [
+                3869685
+              ],
+              "title": "Match Id"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "snapshot",
+                "online"
+              ],
+              "type": "string",
+              "default": "snapshot",
+              "title": "Source"
+            }
+          },
+          {
+            "name": "metric",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "passes",
+                "finalizacoes",
+                "desarmes",
+                "gols",
+                "assistencias"
+              ],
+              "type": "string",
+              "default": "passes",
+              "title": "Metric"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 4,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Period"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RankOutput"
+                  },
+                  "title": "Response Leaderboard Leaderboard Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ask": {
+      "post": {
+        "summary": "Ask",
+        "operationId": "ask_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentOutput": {
+        "properties": {
+          "resposta": {
+            "type": "string",
+            "title": "Resposta"
+          },
+          "ferramentas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ferramentas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resposta",
+          "ferramentas"
+        ],
+        "title": "AgentOutput"
+      },
+      "AskInput": {
+        "properties": {
+          "match_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Match Id",
+            "examples": [
+              3869685
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "snapshot",
+              "online"
+            ],
+            "title": "Source",
+            "default": "snapshot"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "examples": [
+              "Quem deu mais passes na partida?"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "match_id",
+          "question"
+        ],
+        "title": "AskInput"
+      },
+      "EventOutput": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "periodo": {
+            "type": "integer",
+            "title": "Periodo"
+          },
+          "minuto": {
+            "type": "integer",
+            "title": "Minuto"
+          },
+          "segundo": {
+            "type": "integer",
+            "title": "Segundo"
+          },
+          "equipe": {
+            "type": "string",
+            "title": "Equipe"
+          },
+          "jogador": {
+            "type": "string",
+            "title": "Jogador"
+          },
+          "evento": {
+            "type": "string",
+            "title": "Evento"
+          },
+          "detalhe": {
+            "type": "string",
+            "title": "Detalhe"
+          },
+          "xg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Xg"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "periodo",
+          "minuto",
+          "segundo",
+          "equipe",
+          "jogador",
+          "evento",
+          "detalhe"
+        ],
+        "title": "EventOutput"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PlayerOutput": {
+        "properties": {
+          "player_id": {
+            "type": "integer",
+            "title": "Player Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "equipe": {
+            "type": "string",
+            "title": "Equipe"
+          },
+          "passes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Passes"
+          },
+          "passes_certos": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Passes Certos"
+          },
+          "precisao_passes_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Precisao Passes Pct"
+          },
+          "finalizacoes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Finalizacoes"
+          },
+          "desarmes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Desarmes"
+          },
+          "gols": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Gols"
+          },
+          "assistencias": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Assistencias"
+          },
+          "xg": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Xg"
+          },
+          "minutos_jogados": {
+            "type": "number",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Minutos Jogados"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "nome",
+          "equipe",
+          "passes",
+          "passes_certos",
+          "precisao_passes_pct",
+          "finalizacoes",
+          "desarmes",
+          "gols",
+          "assistencias",
+          "xg",
+          "minutos_jogados"
+        ],
+        "title": "PlayerOutput"
+      },
+      "RankOutput": {
+        "properties": {
+          "player_id": {
+            "type": "integer",
+            "title": "Player Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "equipe": {
+            "type": "string",
+            "title": "Equipe"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "nome",
+          "equipe",
+          "total"
+        ],
+        "title": "RankOutput"
+      },
+      "TextOutput": {
+        "properties": {
+          "match_id": {
+            "type": "integer",
+            "title": "Match Id"
+          },
+          "fonte": {
+            "type": "string",
+            "title": "Fonte"
+          },
+          "placar": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Placar"
+          },
+          "disputa_penaltis": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disputa Penaltis"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "origem": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "demo_deterministico"
+            ],
+            "title": "Origem"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "match_id",
+          "fonte",
+          "placar",
+          "disputa_penaltis",
+          "texto",
+          "origem",
+          "modelo"
+        ],
+        "title": "TextOutput"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

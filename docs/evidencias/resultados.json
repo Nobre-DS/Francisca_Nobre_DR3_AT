@@ -1,0 +1,808 @@
+{
+  "resumo": {
+    "requisicao": "/match_summary?match_id=3869685&mode=demo",
+    "status": 200,
+    "resposta": {
+      "match_id": 3869685,
+      "fonte": "snapshot StatsBomb",
+      "placar": {
+        "Argentina": 3,
+        "France": 3
+      },
+      "disputa_penaltis": {
+        "Argentina": 4,
+        "France": 2
+      },
+      "texto": "Argentina 3 x 3 France. Disputa de pênaltis: Argentina 4 x 2 France. Gols: Lionel Andrés Messi Cuccittini (22 min); Ángel Fabián Di María Hernández (35 min); Kylian Mbappé Lottin (79 min); Kylian Mbappé Lottin (80 min); Lionel Andrés Messi Cuccittini (107 min); Kylian Mbappé Lottin (117 min). Assistências: Alexis Mac Allister (35 min); Marcus Thuram (80 min). Cartões: Enzo Fernandez (51 min); Adrien Rabiot (54 min); Marcus Thuram (86 min); Olivier Giroud (94 min); Marcos Javier Acuña (97 min); Leandro Daniel Paredes (113 min); Gonzalo Ariel Montiel (115 min). Cartões durante a disputa de pênaltis: Damián Emiliano Martínez.",
+      "origem": "demo_deterministico",
+      "modelo": null
+    }
+  },
+  "perfil_messi": {
+    "requisicao": "/player_profile?match_id=3869685&player_id=5503",
+    "status": 200,
+    "resposta": {
+      "player_id": 5503,
+      "nome": "Lionel Andrés Messi Cuccittini",
+      "equipe": "Argentina",
+      "passes": 60,
+      "passes_certos": 49,
+      "precisao_passes_pct": 81.7,
+      "finalizacoes": 5,
+      "desarmes": 2,
+      "gols": 2,
+      "assistencias": 0,
+      "xg": 1.455,
+      "minutos_jogados": 120.0
+    }
+  },
+  "perfil_mbappe": {
+    "requisicao": "/player_profile?match_id=3869685&player_id=3009",
+    "status": 200,
+    "resposta": {
+      "player_id": 3009,
+      "nome": "Kylian Mbappé Lottin",
+      "equipe": "France",
+      "passes": 27,
+      "passes_certos": 19,
+      "precisao_passes_pct": 70.4,
+      "finalizacoes": 6,
+      "desarmes": 0,
+      "gols": 3,
+      "assistencias": 0,
+      "xg": 1.783,
+      "minutos_jogados": 120.0
+    }
+  },
+  "narrativa_formal": {
+    "requisicao": "/match_narrative?match_id=3869685&style=formal&mode=demo",
+    "status": 200,
+    "resposta": {
+      "match_id": 3869685,
+      "fonte": "snapshot StatsBomb",
+      "placar": {
+        "Argentina": 3,
+        "France": 3
+      },
+      "disputa_penaltis": {
+        "Argentina": 4,
+        "France": 2
+      },
+      "texto": "Registro da partida. Argentina 3 x 3 France. Disputa de pênaltis: Argentina 4 x 2 France. Gols: Lionel Andrés Messi Cuccittini (22 min); Ángel Fabián Di María Hernández (35 min); Kylian Mbappé Lottin (79 min); Kylian Mbappé Lottin (80 min); Lionel Andrés Messi Cuccittini (107 min); Kylian Mbappé Lottin (117 min). Assistências: Alexis Mac Allister (35 min); Marcus Thuram (80 min). Cartões: Enzo Fernandez (51 min); Adrien Rabiot (54 min); Marcus Thuram (86 min); Olivier Giroud (94 min); Marcos Javier Acuña (97 min); Leandro Daniel Paredes (113 min); Gonzalo Ariel Montiel (115 min). Cartões durante a disputa de pênaltis: Damián Emiliano Martínez.",
+      "origem": "demo_deterministico",
+      "modelo": null
+    }
+  },
+  "narrativa_humoristica": {
+    "requisicao": "/match_narrative?match_id=3869685&style=humoristico&mode=demo",
+    "status": 200,
+    "resposta": {
+      "match_id": 3869685,
+      "fonte": "snapshot StatsBomb",
+      "placar": {
+        "Argentina": 3,
+        "France": 3
+      },
+      "disputa_penaltis": {
+        "Argentina": 4,
+        "France": 2
+      },
+      "texto": "A bola rolou, e a planilha não ficou parada! Argentina 3 x 3 France. Disputa de pênaltis: Argentina 4 x 2 France. Gols: Lionel Andrés Messi Cuccittini (22 min); Ángel Fabián Di María Hernández (35 min); Kylian Mbappé Lottin (79 min); Kylian Mbappé Lottin (80 min); Lionel Andrés Messi Cuccittini (107 min); Kylian Mbappé Lottin (117 min). Assistências: Alexis Mac Allister (35 min); Marcus Thuram (80 min). Cartões: Enzo Fernandez (51 min); Adrien Rabiot (54 min); Marcus Thuram (86 min); Olivier Giroud (94 min); Marcos Javier Acuña (97 min); Leandro Daniel Paredes (113 min); Gonzalo Ariel Montiel (115 min). Cartões durante a disputa de pênaltis: Damián Emiliano Martínez.",
+      "origem": "demo_deterministico",
+      "modelo": null
+    }
+  },
+  "narrativa_tecnica": {
+    "requisicao": "/match_narrative?match_id=3869685&style=tecnico&mode=demo",
+    "status": 200,
+    "resposta": {
+      "match_id": 3869685,
+      "fonte": "snapshot StatsBomb",
+      "placar": {
+        "Argentina": 3,
+        "France": 3
+      },
+      "disputa_penaltis": {
+        "Argentina": 4,
+        "France": 2
+      },
+      "texto": "Análise dos eventos registrados. Argentina 3 x 3 France. Disputa de pênaltis: Argentina 4 x 2 France. Gols: Lionel Andrés Messi Cuccittini (22 min); Ángel Fabián Di María Hernández (35 min); Kylian Mbappé Lottin (79 min); Kylian Mbappé Lottin (80 min); Lionel Andrés Messi Cuccittini (107 min); Kylian Mbappé Lottin (117 min). Assistências: Alexis Mac Allister (35 min); Marcus Thuram (80 min). Cartões: Enzo Fernandez (51 min); Adrien Rabiot (54 min); Marcus Thuram (86 min); Olivier Giroud (94 min); Marcos Javier Acuña (97 min); Leandro Daniel Paredes (113 min); Gonzalo Ariel Montiel (115 min). Cartões durante a disputa de pênaltis: Damián Emiliano Martínez. Argentina: 693 passes e 20 finalizações. France: 570 passes e 10 finalizações.",
+      "origem": "demo_deterministico",
+      "modelo": null
+    }
+  },
+  "eventos_gols": {
+    "requisicao": "/events?match_id=3869685&category=gols",
+    "status": 200,
+    "resposta": [
+      {
+        "event_id": "6d527ebc-a948-4cd8-ac82-daced35bb715",
+        "periodo": 1,
+        "minuto": 22,
+        "segundo": 24,
+        "equipe": "Argentina",
+        "jogador": "Lionel Andrés Messi Cuccittini",
+        "evento": "Gol",
+        "detalhe": "Goal",
+        "xg": 0.7835
+      },
+      {
+        "event_id": "ef86f4d9-7acd-4ed0-a5ec-9129079e8fbe",
+        "periodo": 1,
+        "minuto": 35,
+        "segundo": 22,
+        "equipe": "Argentina",
+        "jogador": "Ángel Fabián Di María Hernández",
+        "evento": "Gol",
+        "detalhe": "Goal",
+        "xg": 0.30340916
+      },
+      {
+        "event_id": "6cc0d5e2-6999-4006-8a7a-34de4cbe3ffd",
+        "periodo": 2,
+        "minuto": 79,
+        "segundo": 24,
+        "equipe": "France",
+        "jogador": "Kylian Mbappé Lottin",
+        "evento": "Gol",
+        "detalhe": "Goal",
+        "xg": 0.7835
+      },
+      {
+        "event_id": "03fb2918-e1e7-4ec8-89ff-7bc5531e853d",
+        "periodo": 2,
+        "minuto": 80,
+        "segundo": 59,
+        "equipe": "France",
+        "jogador": "Kylian Mbappé Lottin",
+        "evento": "Gol",
+        "detalhe": "Goal",
+        "xg": 0.1017027
+      },
+      {
+        "event_id": "54b889ec-6026-49ea-a913-e883dbe6e301",
+        "periodo": 4,
+        "minuto": 107,
+        "segundo": 58,
+        "equipe": "Argentina",
+        "jogador": "Lionel Andrés Messi Cuccittini",
+        "evento": "Gol",
+        "detalhe": "Goal",
+        "xg": 0.48840353
+      },
+      {
+        "event_id": "d9b92dbd-4fea-4f48-b2fb-d7222eab2dbd",
+        "periodo": 4,
+        "minuto": 117,
+        "segundo": 5,
+        "equipe": "France",
+        "jogador": "Kylian Mbappé Lottin",
+        "evento": "Gol",
+        "detalhe": "Goal",
+        "xg": 0.7835
+      }
+    ]
+  },
+  "eventos_assistencias": {
+    "requisicao": "/events?match_id=3869685&category=assistencias",
+    "status": 200,
+    "resposta": [
+      {
+        "event_id": "ed70825d-8a40-470d-8b30-fd315ab5f0a6",
+        "periodo": 1,
+        "minuto": 35,
+        "segundo": 20,
+        "equipe": "Argentina",
+        "jogador": "Alexis Mac Allister",
+        "evento": "Assistência",
+        "detalhe": "Assistência para Ángel Fabián Di María Hernández",
+        "xg": null
+      },
+      {
+        "event_id": "7b1441f1-4911-44d7-ac4b-f3f8f11daa76",
+        "periodo": 2,
+        "minuto": 80,
+        "segundo": 57,
+        "equipe": "France",
+        "jogador": "Marcus Thuram",
+        "evento": "Assistência",
+        "detalhe": "Assistência para Kylian Mbappé Lottin",
+        "xg": null
+      }
+    ]
+  },
+  "eventos_cartoes": {
+    "requisicao": "/events?match_id=3869685&category=cartoes",
+    "status": 200,
+    "resposta": [
+      {
+        "event_id": "af8c7775-091a-4905-aeb3-484b9a99de81",
+        "periodo": 1,
+        "minuto": 51,
+        "segundo": 21,
+        "equipe": "Argentina",
+        "jogador": "Enzo Fernandez",
+        "evento": "Cartão",
+        "detalhe": "Yellow Card",
+        "xg": null
+      },
+      {
+        "event_id": "5683007d-fde4-40ee-aa5e-c1624424b24e",
+        "periodo": 2,
+        "minuto": 54,
+        "segundo": 12,
+        "equipe": "France",
+        "jogador": "Adrien Rabiot",
+        "evento": "Cartão",
+        "detalhe": "Yellow Card",
+        "xg": null
+      },
+      {
+        "event_id": "8f75db1a-1ee2-4ff8-b211-1c46d9a76a69",
+        "periodo": 2,
+        "minuto": 86,
+        "segundo": 24,
+        "equipe": "France",
+        "jogador": "Marcus Thuram",
+        "evento": "Cartão",
+        "detalhe": "Yellow Card",
+        "xg": null
+      },
+      {
+        "event_id": "ed616313-3980-444e-805f-9951a40d8a52",
+        "periodo": 2,
+        "minuto": 94,
+        "segundo": 35,
+        "equipe": "France",
+        "jogador": "Olivier Giroud",
+        "evento": "Cartão",
+        "detalhe": "Yellow Card",
+        "xg": null
+      },
+      {
+        "event_id": "4b295434-7285-4337-95b4-26395b799643",
+        "periodo": 2,
+        "minuto": 97,
+        "segundo": 33,
+        "equipe": "Argentina",
+        "jogador": "Marcos Javier Acuña",
+        "evento": "Cartão",
+        "detalhe": "Yellow Card",
+        "xg": null
+      },
+      {
+        "event_id": "19e301d2-38dd-4cbd-8bc2-61d2b46b9951",
+        "periodo": 4,
+        "minuto": 113,
+        "segundo": 27,
+        "equipe": "Argentina",
+        "jogador": "Leandro Daniel Paredes",
+        "evento": "Cartão",
+        "detalhe": "Yellow Card",
+        "xg": null
+      },
+      {
+        "event_id": "dcbf6fe6-7b7f-4066-978e-de1a3d6d70ff",
+        "periodo": 4,
+        "minuto": 115,
+        "segundo": 39,
+        "equipe": "Argentina",
+        "jogador": "Gonzalo Ariel Montiel",
+        "evento": "Cartão",
+        "detalhe": "Yellow Card",
+        "xg": null
+      },
+      {
+        "event_id": "ad6e8237-8cb9-44f4-b9fb-356f066f3b2b",
+        "periodo": 5,
+        "minuto": 124,
+        "segundo": 57,
+        "equipe": "Argentina",
+        "jogador": "Damián Emiliano Martínez",
+        "evento": "Cartão",
+        "detalhe": "Yellow Card",
+        "xg": null
+      }
+    ]
+  },
+  "comparacao": {
+    "requisicao": "/compare?match_id=3869685&player_id=5503&other_id=3009",
+    "status": 200,
+    "resposta": [
+      {
+        "player_id": 5503,
+        "nome": "Lionel Andrés Messi Cuccittini",
+        "equipe": "Argentina",
+        "passes": 60,
+        "passes_certos": 49,
+        "precisao_passes_pct": 81.7,
+        "finalizacoes": 5,
+        "desarmes": 2,
+        "gols": 2,
+        "assistencias": 0,
+        "xg": 1.455,
+        "minutos_jogados": 120.0
+      },
+      {
+        "player_id": 3009,
+        "nome": "Kylian Mbappé Lottin",
+        "equipe": "France",
+        "passes": 27,
+        "passes_certos": 19,
+        "precisao_passes_pct": 70.4,
+        "finalizacoes": 6,
+        "desarmes": 0,
+        "gols": 3,
+        "assistencias": 0,
+        "xg": 1.783,
+        "minutos_jogados": 120.0
+      }
+    ]
+  },
+  "ranking_passes": {
+    "requisicao": "/leaderboard?match_id=3869685&metric=passes",
+    "status": 200,
+    "resposta": [
+      {
+        "player_id": 38718,
+        "nome": "Enzo Fernandez",
+        "equipe": "Argentina",
+        "total": 94
+      },
+      {
+        "player_id": 3090,
+        "nome": "Nicolás Hernán Otamendi",
+        "equipe": "Argentina",
+        "total": 75
+      },
+      {
+        "player_id": 20572,
+        "nome": "Cristian Gabriel Romero",
+        "equipe": "Argentina",
+        "total": 71
+      },
+      {
+        "player_id": 10481,
+        "nome": "Aurélien Djani Tchouaméni",
+        "equipe": "France",
+        "total": 69
+      },
+      {
+        "player_id": 7797,
+        "nome": "Rodrigo Javier De Paul",
+        "equipe": "Argentina",
+        "total": 68
+      },
+      {
+        "player_id": 4445,
+        "nome": "Jules Koundé",
+        "equipe": "France",
+        "total": 67
+      },
+      {
+        "player_id": 8519,
+        "nome": "Dayotchanculle Upamecano",
+        "equipe": "France",
+        "total": 64
+      },
+      {
+        "player_id": 5485,
+        "nome": "Raphaël Varane",
+        "equipe": "France",
+        "total": 61
+      },
+      {
+        "player_id": 5503,
+        "nome": "Lionel Andrés Messi Cuccittini",
+        "equipe": "Argentina",
+        "total": 60
+      },
+      {
+        "player_id": 29201,
+        "nome": "Nahuel Molina Lucero",
+        "equipe": "Argentina",
+        "total": 56
+      },
+      {
+        "player_id": 5507,
+        "nome": "Nicolás Alejandro Tagliafico",
+        "equipe": "Argentina",
+        "total": 56
+      },
+      {
+        "player_id": 27886,
+        "nome": "Alexis Mac Allister",
+        "equipe": "Argentina",
+        "total": 52
+      },
+      {
+        "player_id": 3026,
+        "nome": "Adrien Rabiot",
+        "equipe": "France",
+        "total": 51
+      },
+      {
+        "player_id": 6704,
+        "nome": "Theo Bernard François Hernández",
+        "equipe": "France",
+        "total": 49
+      },
+      {
+        "player_id": 3099,
+        "nome": "Hugo Lloris",
+        "equipe": "France",
+        "total": 41
+      },
+      {
+        "player_id": 6909,
+        "nome": "Damián Emiliano Martínez",
+        "equipe": "Argentina",
+        "total": 33
+      },
+      {
+        "player_id": 29560,
+        "nome": "Julián Álvarez",
+        "equipe": "Argentina",
+        "total": 32
+      },
+      {
+        "player_id": 5487,
+        "nome": "Antoine Griezmann",
+        "equipe": "France",
+        "total": 30
+      },
+      {
+        "player_id": 2995,
+        "nome": "Ángel Fabián Di María Hernández",
+        "equipe": "Argentina",
+        "total": 29
+      },
+      {
+        "player_id": 19597,
+        "nome": "Marcos Javier Acuña",
+        "equipe": "Argentina",
+        "total": 28
+      },
+      {
+        "player_id": 3009,
+        "nome": "Kylian Mbappé Lottin",
+        "equipe": "France",
+        "total": 27
+      },
+      {
+        "player_id": 24778,
+        "nome": "Eduardo Camavinga",
+        "equipe": "France",
+        "total": 24
+      },
+      {
+        "player_id": 2972,
+        "nome": "Marcus Thuram",
+        "equipe": "France",
+        "total": 22
+      },
+      {
+        "player_id": 8217,
+        "nome": "Kingsley Coman",
+        "equipe": "France",
+        "total": 15
+      },
+      {
+        "player_id": 16308,
+        "nome": "Leandro Daniel Paredes",
+        "equipe": "Argentina",
+        "total": 15
+      },
+      {
+        "player_id": 22097,
+        "nome": "Randal Kolo Muani",
+        "equipe": "France",
+        "total": 15
+      },
+      {
+        "player_id": 28263,
+        "nome": "Gonzalo Ariel Montiel",
+        "equipe": "Argentina",
+        "total": 13
+      },
+      {
+        "player_id": 5477,
+        "nome": "Ousmane Dembélé",
+        "equipe": "France",
+        "total": 13
+      },
+      {
+        "player_id": 11990,
+        "nome": "Youssouf Fofana",
+        "equipe": "France",
+        "total": 11
+      },
+      {
+        "player_id": 3604,
+        "nome": "Olivier Giroud",
+        "equipe": "France",
+        "total": 9
+      },
+      {
+        "player_id": 11456,
+        "nome": "Lautaro Javier Martínez",
+        "equipe": "Argentina",
+        "total": 7
+      },
+      {
+        "player_id": 5743,
+        "nome": "Paulo Bruno Exequiel Dybala",
+        "equipe": "Argentina",
+        "total": 3
+      },
+      {
+        "player_id": 11135,
+        "nome": "Ibrahima Konaté",
+        "equipe": "France",
+        "total": 2
+      },
+      {
+        "player_id": 7161,
+        "nome": "Germán Alejandro Pezzella",
+        "equipe": "Argentina",
+        "total": 1
+      },
+      {
+        "player_id": 7439,
+        "nome": "Axel Disasi",
+        "equipe": "France",
+        "total": 0
+      }
+    ]
+  },
+  "ranking_finalizacoes_1t": {
+    "requisicao": "/leaderboard?match_id=3869685&metric=finalizacoes&period=1",
+    "status": 200,
+    "resposta": [
+      {
+        "player_id": 27886,
+        "nome": "Alexis Mac Allister",
+        "equipe": "Argentina",
+        "total": 2
+      },
+      {
+        "player_id": 2995,
+        "nome": "Ángel Fabián Di María Hernández",
+        "equipe": "Argentina",
+        "total": 2
+      },
+      {
+        "player_id": 5503,
+        "nome": "Lionel Andrés Messi Cuccittini",
+        "equipe": "Argentina",
+        "total": 1
+      },
+      {
+        "player_id": 7797,
+        "nome": "Rodrigo Javier De Paul",
+        "equipe": "Argentina",
+        "total": 1
+      },
+      {
+        "player_id": 3026,
+        "nome": "Adrien Rabiot",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 5487,
+        "nome": "Antoine Griezmann",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 10481,
+        "nome": "Aurélien Djani Tchouaméni",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 7439,
+        "nome": "Axel Disasi",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 20572,
+        "nome": "Cristian Gabriel Romero",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 6909,
+        "nome": "Damián Emiliano Martínez",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 8519,
+        "nome": "Dayotchanculle Upamecano",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 24778,
+        "nome": "Eduardo Camavinga",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 38718,
+        "nome": "Enzo Fernandez",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 7161,
+        "nome": "Germán Alejandro Pezzella",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 28263,
+        "nome": "Gonzalo Ariel Montiel",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 3099,
+        "nome": "Hugo Lloris",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 11135,
+        "nome": "Ibrahima Konaté",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 4445,
+        "nome": "Jules Koundé",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 29560,
+        "nome": "Julián Álvarez",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 8217,
+        "nome": "Kingsley Coman",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 3009,
+        "nome": "Kylian Mbappé Lottin",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 11456,
+        "nome": "Lautaro Javier Martínez",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 16308,
+        "nome": "Leandro Daniel Paredes",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 19597,
+        "nome": "Marcos Javier Acuña",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 2972,
+        "nome": "Marcus Thuram",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 29201,
+        "nome": "Nahuel Molina Lucero",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 5507,
+        "nome": "Nicolás Alejandro Tagliafico",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 3090,
+        "nome": "Nicolás Hernán Otamendi",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 3604,
+        "nome": "Olivier Giroud",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 5477,
+        "nome": "Ousmane Dembélé",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 5743,
+        "nome": "Paulo Bruno Exequiel Dybala",
+        "equipe": "Argentina",
+        "total": 0
+      },
+      {
+        "player_id": 22097,
+        "nome": "Randal Kolo Muani",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 5485,
+        "nome": "Raphaël Varane",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 6704,
+        "nome": "Theo Bernard François Hernández",
+        "equipe": "France",
+        "total": 0
+      },
+      {
+        "player_id": 11990,
+        "nome": "Youssouf Fofana",
+        "equipe": "France",
+        "total": 0
+      }
+    ]
+  },
+  "entrada_invalida": {
+    "requisicao": "/match_summary?match_id=-1",
+    "status": 422,
+    "resposta": {
+      "detail": [
+        {
+          "type": "greater_than",
+          "loc": [
+            "query",
+            "match_id"
+          ],
+          "msg": "Input should be greater than 0",
+          "input": "-1",
+          "ctx": {
+            "gt": 0
+          }
+        }
+      ]
+    }
+  },
+  "jogador_inexistente": {
+    "requisicao": "/player_profile?match_id=3869685&player_id=9999999",
+    "status": 404,
+    "resposta": {
+      "detail": "Jogador não encontrado nesta partida."
+    }
+  },
+  "sem_chave_llm": {
+    "requisicao": "/match_summary?match_id=3869685&mode=llm",
+    "status": 503,
+    "resposta": {
+      "detail": "Configure OPENAI_API_KEY no arquivo .env para usar o LLM."
+    }
+  }
+}

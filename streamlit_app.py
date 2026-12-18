@@ -65,7 +65,7 @@ with tabs[0]:
     for container, label, narrative, selected_style in [(b1,"Gerar resumo",False,"formal"),(b2,"Gerar narrativa",True,style)]:
         key = ("narrativa" if narrative else "resumo", mode, selected_style)
         with container:
-            if st.button(label, key=label, use_container_width=True):
+            if st.button(label, key=label, width="stretch"):
                 try:
                     with st.spinner("Gerando texto..."):
                         st.session_state["generated"][key] = generate_text(events, selected_style, narrative, mode)
@@ -83,7 +83,7 @@ with tabs[1]:
     period = col2.selectbox("Período", [None,1,2,3,4,5], format_func=lambda x:{None:"Todos",1:"1º tempo",2:"2º tempo",3:"Prorrogação 1",4:"Prorrogação 2",5:"Disputa de pênaltis"}[x], key="period")
     rows = a.query_events(events, category, period)
     st.caption(f"{len(rows)} registros encontrados")
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     if rows:
         st.download_button("Exportar CSV de eventos", pd.DataFrame(rows).to_csv(index=False).encode("utf-8-sig"), "eventos.csv", "text/csv")
 
@@ -95,7 +95,7 @@ with tabs[2]:
     metrics = st.columns(4)
     for box, key, label in zip(metrics, ["passes","finalizacoes","desarmes","minutos_jogados"], ["Passes","Finalizações","Desarmes","Minutos nominais"]):
         box.metric(label, profile[key])
-    st.dataframe(pd.DataFrame([profile]), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame([profile]), hide_index=True, width="stretch")
     st.bar_chart(pd.DataFrame({"Quantidade": {k: profile[k] for k in ["passes","passes_certos","finalizacoes","desarmes","gols","assistencias"]}}))
     st.caption("Minutos nominais estimados por escalação, substituições e expulsões; sem acréscimos ou disputa.")
 
@@ -108,14 +108,14 @@ with tabs[3]:
         st.warning("Selecione dois jogadores diferentes.")
     else:
         comparisons = a.compare_players(events,p1,p2)
-        st.dataframe(pd.DataFrame(comparisons),hide_index=True,use_container_width=True)
+        st.dataframe(pd.DataFrame(comparisons),hide_index=True,width="stretch")
         metric = st.selectbox("Métrica comparativa", ["passes","finalizacoes","desarmes","gols","assistencias","minutos_jogados","xg"],key="comp_metric")
         data = pd.DataFrame({"Jogador":[f'{p["nome"]} ({p["player_id"]})' for p in comparisons],"Valor":[p[metric] for p in comparisons]}).set_index("Jogador")
         st.bar_chart(data)
     st.markdown("**Ranking da partida**")
     rank_metric = st.selectbox("Métrica do ranking", ["passes","finalizacoes","desarmes","gols","assistencias"],key="rank_metric")
     rank_period = st.selectbox("Período do ranking", [None,1,2,3,4], format_func=lambda x:"Partida completa" if x is None else f"Período {x}",key="rank_period")
-    st.dataframe(pd.DataFrame(a.leaderboard(events,rank_metric,rank_period)),hide_index=True,use_container_width=True)
+    st.dataframe(pd.DataFrame(a.leaderboard(events,rank_metric,rank_period)),hide_index=True,width="stretch")
 
 with tabs[4]:
     st.subheader("Pergunte aos dados")
