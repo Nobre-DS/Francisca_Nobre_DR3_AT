@@ -90,7 +90,7 @@ def test_summary_llm_prompt(events):
     class Model:
         def invoke(self,messages):
             assert "até 180 palavras" in messages[0][1]
-            assert len(json.loads(messages[1][1])["eventos"])==71
+            assert len(json.loads(messages[1][1])["eventos"])==16
             return AIMessage(content="Resumo controlado.")
     assert llm.generate_text(events,mode="llm",model=Model())["texto"]=="Resumo controlado."
 
