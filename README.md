@@ -1,4 +1,4 @@
-# Futebol Data-Driven — Assessment DR3
+# Futebol Data-Driven - Assessment (AT)
 
 Projeto acadêmico de **Desenvolvimento de Data-Driven Apps com Python**. A aplicação transforma eventos reais de partidas em estatísticas, resumos, narrativas e respostas conversacionais.
 
