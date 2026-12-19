@@ -1,4 +1,4 @@
-# Futebol Data-Driven - Assessment (AT)
+# Futebol Data-Driven - Assessment (AV)
 
 Projeto acadêmico de **Desenvolvimento de Data-Driven Apps com Python**. A aplicação transforma eventos reais de partidas em estatísticas, resumos, narrativas e respostas conversacionais.
 
