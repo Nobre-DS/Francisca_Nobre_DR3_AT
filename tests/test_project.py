@@ -172,7 +172,8 @@ def test_api_llm_unavailable(client,monkeypatch):
     assert client.post("/ask",json={"match_id":3869685,"question":"Quem deu mais passes?"}).status_code==503
 
 
-def test_streamlit():
+def test_streamlit(monkeypatch):
+    monkeypatch.setattr(llm, "configured", lambda: False)
     at=AppTest.from_file(Path(__file__).resolve().parents[1] / "streamlit_app.py",default_timeout=30).run()
     assert not at.exception
     assert at.metric[0].value=="4407"
@@ -187,3 +188,22 @@ def test_streamlit():
     at.button(key="Gerar resumo").click().run()
     assert not at.exception
     assert any("Demonstração determinística" in c.value for c in at.caption)
+
+
+def test_groq_configuration_absent(monkeypatch):
+    monkeypatch.setattr(llm, "load_dotenv", lambda: None)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert not llm.configured()
+    with pytest.raises(llm.LLMUnavailable):
+        llm.chat_model()
+
+
+def test_groq_factory_without_network(monkeypatch):
+    monkeypatch.setattr(llm, "load_dotenv", lambda: None)
+    monkeypatch.setenv("GROQ_API_KEY", "test-placeholder-not-a-real-key")
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
+    model = llm.chat_model()
+    from langchain_groq import ChatGroq
+    assert isinstance(model, ChatGroq)
+    assert model.model_name == "openai/gpt-oss-20b"
+    assert model.temperature <= 0.01

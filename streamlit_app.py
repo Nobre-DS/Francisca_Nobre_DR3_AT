@@ -122,7 +122,7 @@ with tabs[4]:
     st.caption("ReAct: o modelo chama ferramentas de consulta, ranking e comparação. Os cálculos são executados em Python.")
     st.markdown("Exemplos: *Quem deu mais passes na partida?* · *Qual jogador teve mais finalizações no primeiro tempo?*")
     if not ready:
-        st.warning("Configure OPENAI_API_KEY para conversar com o agente. O ranking e a comparação continuam disponíveis.")
+        st.warning("Configure GROQ_API_KEY para conversar com o agente. O ranking e a comparação continuam disponíveis.")
     for message in st.session_state["chat"]:
         with st.chat_message(message["role"]):
             st.write(message["content"])

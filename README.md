@@ -31,7 +31,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Copie `.env.example` para `.env` (Windows: `copy .env.example .env`). Informe sua própria chave OpenAI em `OPENAI_API_KEY`, e mantenha `OPENAI_MODEL=gpt-4o-mini` ou outro modelo compatível com ferramentas. Não envie a chave para terceiros nem faça commit do arquivo .env.
+Copie `.env.example` para `.env` (Windows: `copy .env.example .env`). Informe sua própria chave Groq em `GROQ_API_KEY` (a mesma chave dos TP2/TP3, se ainda válida), e mantenha `GROQ_MODEL=openai/gpt-oss-20b`. O plano Free possui cotas: https://console.groq.com/docs/rate-limits. Obtenha sua chave em https://console.groq.com/keys. Não é necessário contratar a API da OpenAI. Não envie a chave para terceiros nem faça commit do arquivo .env.
 
 Há três modos:
 - **auto**: LLM se existir chave; senão texto determinístico explicitamente rotulado.
@@ -125,10 +125,10 @@ O agente usa `langchain.agents.create_agent` (ciclo ReAct baseado em ferramentas
 
 ```bash
 python -m pytest -q
-python -m app.validate_live
+python -m app.validate_live --case resumo
 ```
 
-A suíte faz testes com o snapshot real, validação dos endpoints, erros, execução de ferramentas via ReAct com modelo controlado, prompts e interação da interface pelo AppTest. A segunda instrução faz uma validação **online**: dados com StatsBombPy e, se houver chave, geração real dos três estilos e perguntas ao agente. O primeiro conjunto não comprova uma chamada externa ao LLM. O log real da execução automatizada está em `docs/testes.txt`.
+A suíte faz testes com o snapshot real, validação dos endpoints, erros, execução de ferramentas via ReAct com modelo controlado, prompts e interação da interface pelo AppTest. A segunda instrução faz a validação **online** do resumo com StatsBombPy e Groq. Execute separadamente os casos `formal`, `humoristico`, `tecnico`, `passes`, `finalizacoes` e `comparacao` (substitua `resumo` em `--case`). Faça um caso de cada vez para respeitar as cotas gratuitas. O primeiro conjunto não comprova uma chamada externa ao LLM. O log real da execução automatizada está em `docs/testes.txt`.
 
 ## 6. Publicação no GitHub
 
@@ -140,6 +140,7 @@ Para preservar o histórico, use `historico.bundle` caso esteja recebendo a entr
 git clone futebol-data-driven/historico.bundle futebol-data-driven-publicacao
 cd futebol-data-driven-publicacao
 git log --oneline
+git remote remove origin
 gh auth login
 gh repo create futebol-data-driven-dr3 --public --source=. --remote=origin --push
 ```
@@ -155,3 +156,5 @@ Alternativa: crie um repositório vazio em https://github.com/new e siga as inst
 - LangChain agents: https://docs.langchain.com/oss/python/langchain/agents
 - Streamlit AppTest: https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest
 - Aulas do professor Tiago Xavier (01, 04, 08, 11 e 15/12/2026).
+
+- GroqCloud (modelos e limites): https://console.groq.com/docs/rate-limits
