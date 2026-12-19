@@ -73,8 +73,8 @@ def generate_text(events, style: Style = "formal", narrative=False, mode: Mode =
         return {"texto": demonstration(content, style, narrative), "origem": "demo_deterministico", "modelo": None}
     try:
         llm = model if model is not None else chat_model()
-        response = llm.invoke(prompt_for(content, style, narrative))
-        text = response.content
+        from app.guardrails import compor
+        text = compor(content, style, narrative, llm)
         if not isinstance(text, str) or not text.strip():
             raise ValueError("Resposta textual vazia.")
         return {"texto": text, "origem": "llm", "modelo": getattr(llm, "model_name", "modelo injetado")}

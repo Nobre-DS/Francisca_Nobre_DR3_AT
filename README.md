@@ -158,3 +158,8 @@ Alternativa: crie um repositório vazio em https://github.com/new e siga as inst
 - Aulas do professor Tiago Xavier (01, 04, 08, 11 e 15/12/2026).
 
 - GroqCloud (modelos e limites): https://console.groq.com/docs/rate-limits
+
+
+### Validação factual das narrativas
+
+O modo LLM usa composição textual restrita: o Groq escolhe, para o estilo solicitado, variantes de blocos construídos com os fatos da StatsBombPy. A seleção JSON é validada antes da renderização. Nomes, gols, assistências, placar, cartões e métricas são calculados pelo Python e não podem ser modificados pela resposta generativa. Trata-se de uma abordagem híbrida, com menos liberdade criativa e maior rastreabilidade; JSON inválido é rejeitado.

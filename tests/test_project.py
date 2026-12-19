@@ -77,22 +77,35 @@ def test_prompt_and_llm_injected(events,style):
         model_name="double-teste"
         def invoke(self,messages):
             payload=json.loads(messages[1][1])
-            assert payload["placar"]=={"Argentina":3,"France":3}
-            assert len([e for e in payload["eventos"] if e["evento"]=="Assistência"])==2
-            assert llm.STYLES[style] in messages[0][1]
-            return AIMessage(content="Resposta controlada de teste.")
+            assert "Argentina 3 x 3 France" in payload["resultado"][0]
+            assert "79 min" in payload["gols"][0]
+            assert "117 min" in payload["gols"][0]
+            assert "Thuram" in payload["assistencias"][0]
+            assert style in messages[0][1]
+            return AIMessage(content=json.dumps({key:0 for key in payload}))
     result=llm.generate_text(events,style,True,"llm",Model())
     assert result["origem"]=="llm"
     assert result["modelo"]=="double-teste"
+    assert "3 x 3" in result["texto"] and "4 x 2" in result["texto"]
 
 
 def test_summary_llm_prompt(events):
     class Model:
         def invoke(self,messages):
-            assert "até 180 palavras" in messages[0][1]
-            assert len(json.loads(messages[1][1])["eventos"])==16
-            return AIMessage(content="Resumo controlado.")
-    assert llm.generate_text(events,mode="llm",model=Model())["texto"]=="Resumo controlado."
+            payload=json.loads(messages[1][1])
+            return AIMessage(content=json.dumps({key:1 for key in payload}))
+    result=llm.generate_text(events,mode="llm",model=Model())
+    assert "693 passes realizados" in result["texto"]
+    assert "570 passes realizados" in result["texto"]
+    assert "117 min" in result["texto"]
+
+
+def test_guardrails_rejeita_texto_inventado(events):
+    class Model:
+        def invoke(self,messages):
+            return AIMessage(content='{"gols":"Giroud marcou três gols"}')
+    with pytest.raises(llm.LLMUnavailable):
+        llm.generate_text(events,mode="llm",model=Model())
 
 
 def test_llm_error(events):
